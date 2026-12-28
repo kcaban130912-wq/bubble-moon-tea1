@@ -1,539 +1,534 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bubble Moon Tea - Каталог</title>
-  <style>
-    :root {
-      --bg-1: #130f24;
-      --bg-2: #241942;
-      --surface: rgba(255, 255, 255, 0.08);
-      --surface-hover: rgba(255, 255, 255, 0.14);
-      --border: rgba(255, 255, 255, 0.16);
-      --text: #f7f4ff;
-      --muted: #c6bddb;
-      --accent: #a78bfa;
-      --accent-2: #ff7eb6;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 15% 12%, rgba(167, 139, 250, 0.28), transparent 42%),
-        radial-gradient(circle at 85% 18%, rgba(255, 126, 182, 0.22), transparent 40%),
-        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
-      overflow-x: hidden;
-    }
-
-    .orb {
-      position: fixed;
-      border-radius: 999px;
-      filter: blur(60px);
-      pointer-events: none;
-      z-index: 0;
-      animation: floatOrb 9s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 240px;
-      height: 240px;
-      top: 10%;
-      left: -60px;
-      background: rgba(124, 92, 255, 0.25);
-    }
-
-    .orb-2 {
-      width: 280px;
-      height: 280px;
-      bottom: 8%;
-      right: -80px;
-      background: rgba(255, 126, 182, 0.2);
-      animation-delay: -4s;
-    }
-
-    @keyframes floatOrb {
-      from { transform: translateY(0px) scale(1); }
-      to { transform: translateY(-24px) scale(1.08); }
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 28px 18px 64px;
-    }
-
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      border-radius: 28px;
-      padding: 32px 26px;
-      margin-bottom: 24px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
-      animation: riseIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes riseIn {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      background: rgba(167, 139, 250, 0.18);
-      border: 1px solid rgba(167, 139, 250, 0.38);
-      color: #ede7ff;
-      margin-bottom: 14px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #6ee7b7;
-      box-shadow: 0 0 12px #6ee7b7;
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.65; }
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(32px, 6vw, 48px);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-    }
-
-    .lead {
-      margin: 0 0 22px;
-      color: var(--muted);
-      max-width: 58ch;
-      font-size: 16px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid var(--border);
-      padding: 12px 20px;
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 14px;
-      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      background: var(--surface-hover);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 10px 28px rgba(139, 92, 246, 0.4);
-    }
-
-    .btn-primary:hover {
-      box-shadow: 0 14px 34px rgba(236, 72, 153, 0.45);
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .filter-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--text);
-      border-color: rgba(255, 255, 255, 0.34);
-      transform: translateY(-1px);
-    }
-
-    .filter-btn.active {
-      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.35);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 18px;
-      margin-bottom: 28px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      border-radius: 24px;
-      overflow: hidden;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
-      animation: riseIn 0.55s ease both;
-    }
-
-    .card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(255, 255, 255, 0.34);
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35);
-    }
-
-    .card.hidden {
-      display: none;
-    }
-
-    .visual {
-      height: 196px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.14), rgba(15, 11, 29, 0.55));
-      overflow: hidden;
-    }
-
-    .cup-wrap {
-      position: relative;
-      width: 96px;
-      height: 136px;
-      transition: transform 0.35s ease;
-    }
-
-    .card:hover .cup-wrap {
-      transform: translateY(-5px) rotate(-1.5deg);
-    }
-
-    .straw {
-      position: absolute;
-      width: 12px;
-      height: 146px;
-      top: -26px;
-      right: 18px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #ffffff 0%, #e2d9f3 100%);
-      transform: rotate(10deg);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    .lid {
-      position: absolute;
-      top: 6px;
-      left: -6px;
-      right: -6px;
-      height: 20px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      z-index: 3;
-    }
-
-    .cup {
-      position: absolute;
-      top: 18px;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      border-radius: 12px 12px 28px 28px;
-      border: 2px solid rgba(255, 255, 255, 0.38);
-      overflow: hidden;
-      box-shadow: inset 10px 0 18px rgba(255, 255, 255, 0.22), inset -12px 0 22px rgba(0, 0, 0, 0.28);
-    }
-
-    .cup::after {
-      content: "";
-      position: absolute;
-      top: 12px;
-      left: 10px;
-      width: 14px;
-      height: 82px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.04));
-      pointer-events: none;
-    }
-
-    .cup-taro { background: linear-gradient(180deg, #efe8ff 0%, #b794f4 36%, #6b46c1 100%); }
-    .cup-mango { background: linear-gradient(180deg, #fff3c4 0%, #ffbe0b 38%, #fb5607 100%); }
-    .cup-matcha { background: linear-gradient(180deg, #e9fff2 0%, #6ee7b7 38%, #059669 100%); }
-    .cup-berry { background: linear-gradient(180deg, #ffe4ec 0%, #fb7185 38%, #be123c 100%); }
-
-    .foam {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 28px;
-      background: rgba(255, 255, 255, 0.72);
-      border-bottom-left-radius: 18px;
-      border-bottom-right-radius: 14px;
-    }
-
-    .pearls {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 8px;
-      height: 28px;
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-end;
-    }
-
-    .pearl {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #6e6a7a 0%, #161320 68%);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-      animation: bob 2.8s ease-in-out infinite;
-    }
-
-    .pearl.pop {
-      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #ff9ebb 65%, #e11d48 100%);
-    }
-
-    .pearl:nth-child(2) { animation-delay: -0.6s; }
-    .pearl:nth-child(3) { animation-delay: -1.2s; }
-    .pearl:nth-child(4) { animation-delay: -1.8s; }
-
-    @keyframes bob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-
-    .card-body {
-      padding: 18px 20px 22px;
-    }
-
-    .card-title {
-      margin: 0 0 6px;
-      font-size: 19px;
-    }
-
-    .card-desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      border-radius: 24px;
-      padding: 24px;
-      margin-bottom: 18px;
-    }
-
-    .panel h2 {
-      margin: 0 0 12px;
-      font-size: 20px;
-    }
-
-    .toppings {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .topping {
-      padding: 9px 15px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 14px;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .topping:hover {
-      transform: translateY(-2px);
-      background: rgba(167, 139, 250, 0.2);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Moon Tea - Каталог напитков</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"]
+                    },
+                    colors: {
+                        cocoa: {
+                            950: "#1D1410",
+                            900: "#2B1E18",
+                            800: "#412E25",
+                            700: "#5D4437",
+                            600: "#7C5D4D"
+                        },
+                        cream: {
+                            50: "#FFFBF6",
+                            100: "#FDF4E7",
+                            200: "#F7E7CE",
+                            300: "#EED3AE"
+                        },
+                        lavender: {
+                            50: "#F8F5FF",
+                            100: "#EFE8FF",
+                            200: "#DFD1FF",
+                            500: "#8B5CF6",
+                            600: "#7C3AED",
+                            700: "#6D28D9"
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes floatCup {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-cup {
+            animation: floatCup 5s ease-in-out infinite;
+        }
+    </style>
 </head>
-<body>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
+<body class="bg-cream-50 text-cocoa-900 font-sans antialiased selection:bg-lavender-200 selection:text-cocoa-950">
 
-  <div class="wrap">
-    <header class="hero">
-      <div class="pill-badge"><span class="dot"></span>Bubble Moon Tea</div>
-      <h1>Каталог напитков</h1>
-      <p class="lead">Витрина чайных основ, фруктовых миксов и добавок с тапиокой. Наличие и размеры уточняйте у команды.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#menu">Открыть витрину</a>
-        <a class="btn" href="https://wa.me/79372471715" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      </div>
-    </header>
-
-    <div class="filters" id="filters">
-      <button class="filter-btn active" type="button" data-cat="all">Все</button>
-      <button class="filter-btn" type="button" data-cat="milk">Молочные</button>
-      <button class="filter-btn" type="button" data-cat="fruit">Фруктовые</button>
-      <button class="filter-btn" type="button" data-cat="matcha">Матча</button>
+    <!-- Уведомление о копировании -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-cocoa-900 text-cream-50 px-5 py-3 rounded-2xl shadow-xl border border-cocoa-700 text-sm font-semibold">
+            <span id="toast-message">Скопировано</span>
+        </div>
     </div>
 
-    <main class="grid" id="menu">
-      <article class="card" data-cat="milk">
-        <div class="visual">
-          <div class="cup-wrap">
-            <div class="straw"></div>
-            <div class="lid"></div>
-            <div class="cup cup-taro">
-              <div class="foam"></div>
-              <div class="pearls">
-                <span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <h3 class="card-title">Таро Милк Ти</h3>
-          <p class="card-desc">Нежный сливочный чай с оттенком таро и мягкими жемчужинами.</p>
-        </div>
-      </article>
+    <!-- Шапка -->
+    <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-lavender-600 to-cocoa-900 flex items-center justify-center shadow-sm">
+                    <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 18.5C17.8 19.3 13.7 16.5 12.9 12.3C12.4 9.7 13.3 7.2 15 5.5C10.9 5.9 7.8 9.5 8 13.8C8.2 18.4 12 22 16.6 21.8C19 21.7 21.1 20.5 22.5 18.8Z" fill="#FDE047"/>
+                        <path d="M16 13H24.5L23.2 25.5C23.1 26.4 22.4 27 21.5 27H19C18.1 27 17.4 26.4 17.3 25.5L16 13Z" fill="#EDE9FE" stroke="#FFFFFF" stroke-width="1.2"/>
+                        <circle cx="19" cy="24.5" r="1.3" fill="#2B1E18"/>
+                        <circle cx="21.5" cy="24.5" r="1.3" fill="#2B1E18"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-extrabold text-sm sm:text-base text-cocoa-900 block leading-tight">Bubble Moon Tea</span>
+                    <span class="text-[11px] text-cocoa-600 font-semibold block">Каталог напитков</span>
+                </div>
+            </a>
 
-      <article class="card" data-cat="fruit">
-        <div class="visual">
-          <div class="cup-wrap">
-            <div class="straw"></div>
-            <div class="lid"></div>
-            <div class="cup cup-mango">
-              <div class="pearls">
-                <span class="pearl pop"></span><span class="pearl pop"></span><span class="pearl pop"></span><span class="pearl pop"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <h3 class="card-title">Манго - Маракуйя</h3>
-          <p class="card-desc">Сочный тропический микс с кислинкой и лопающимися шариками.</p>
-        </div>
-      </article>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-cocoa-700">
+                <a href="#catalog" class="hover:text-lavender-600 transition-colors">Меню</a>
+                <a href="#toppings" class="hover:text-lavender-600 transition-colors">Топпинги</a>
+                <a href="#contacts" class="hover:text-lavender-600 transition-colors">Контакты</a>
+            </nav>
 
-      <article class="card" data-cat="matcha">
-        <div class="visual">
-          <div class="cup-wrap">
-            <div class="straw"></div>
-            <div class="lid"></div>
-            <div class="cup cup-matcha">
-              <div class="foam"></div>
-              <div class="pearls">
-                <span class="pearl"></span><span class="pearl"></span><span class="pearl"></span>
-              </div>
-            </div>
-          </div>
+            <a href="#catalog" class="bg-cocoa-900 hover:bg-lavender-600 text-cream-50 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl transition-colors">
+                Смотреть меню
+            </a>
         </div>
-        <div class="card-body">
-          <h3 class="card-title">Матча Латте</h3>
-          <p class="card-desc">Японский зеленый чай матча с плотной молочной текстурой.</p>
-        </div>
-      </article>
+    </header>
 
-      <article class="card" data-cat="fruit">
-        <div class="visual">
-          <div class="cup-wrap">
-            <div class="straw"></div>
-            <div class="lid"></div>
-            <div class="cup cup-berry">
-              <div class="pearls">
-                <span class="pearl pop"></span><span class="pearl pop"></span><span class="pearl pop"></span>
-              </div>
+    <!-- Главный экран -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-10 sm:pt-12 sm:pb-14">
+        <div class="bg-white rounded-3xl p-6 sm:p-10 border border-cream-200 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="max-w-xl text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-100 border border-cream-200 text-xs font-bold text-cocoa-900 mb-4">
+                    <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span id="status-text">Проверяем график</span>
+                </div>
+
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-cocoa-900 leading-tight mb-4">
+                    Витрина вкусов бабл-ти, чая и нежных добавок
+                </h1>
+                <p class="text-sm sm:text-base text-cocoa-700 leading-relaxed mb-6">
+                    Актуальный обзор позиций, сочетаний и топпингов Bubble Moon Tea. Уточнить наличие и детали можно в переписке.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                    <a href="#catalog" class="w-full sm:w-auto text-center bg-lavender-600 hover:bg-lavender-700 text-white font-bold px-6 py-3.5 rounded-2xl transition-colors text-sm">
+                        Перейти к вкусам
+                    </a>
+                    <a href="https://wa.me/79372471715" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center bg-cream-100 hover:bg-cream-200 text-cocoa-900 font-bold px-6 py-3.5 rounded-2xl border border-cream-300 transition-colors text-sm">
+                        Написать в WhatsApp
+                    </a>
+                </div>
             </div>
-          </div>
+
+            <div class="w-full max-w-[300px] bg-gradient-to-b from-lavender-50 to-cream-50 rounded-3xl p-6 border border-cream-200 text-center">
+                <div class="w-40 h-44 mx-auto flex items-center justify-center float-cup" id="hero-cup"></div>
+                <div class="text-sm font-extrabold text-cocoa-900 mt-2">Таро Милк Ти</div>
+                <div class="text-xs text-cocoa-600 mt-1">По меню точки</div>
+            </div>
         </div>
-        <div class="card-body">
-          <h3 class="card-title">Ягодный микс</h3>
-          <p class="card-desc">Яркий ягодный вкус с легким освежающим финишем.</p>
+    </section>
+
+    <!-- Каталог напитков -->
+    <main id="catalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 scroll-mt-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-lavender-600">Ассортимент</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-cocoa-900 mt-1">Напитки</h2>
+            </div>
+
+            <div class="relative w-full md:w-72">
+                <input
+                    id="search-input"
+                    type="text"
+                    placeholder="Поиск по вкусу..."
+                    oninput="handleSearch(this.value)"
+                    class="w-full px-4 py-2.5 rounded-2xl bg-white border border-cream-200 focus:border-lavender-500 focus:outline-none text-sm text-cocoa-900"
+                />
+            </div>
         </div>
-      </article>
+
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar"></div>
+
+        <div id="drinks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div id="empty-state" class="hidden text-center py-12 bg-white rounded-3xl border border-cream-200 mt-4">
+            <p class="text-sm font-bold text-cocoa-900 mb-3">Подходящих напитков не найдено</p>
+            <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-2xl bg-cocoa-900 text-cream-50 text-xs font-bold hover:bg-lavender-600 transition-colors">
+                Сбросить фильтр
+            </button>
+        </div>
+
+        <!-- Топпинги -->
+        <section id="toppings" class="mt-14 bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 scroll-mt-20">
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-lavender-600">Добавки</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-cocoa-900 mt-1">Топпинги</h3>
+            </div>
+            <div id="toppings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </section>
     </main>
 
-    <section class="panel">
-      <h2>Добавки и топпинги</h2>
-      <div class="toppings">
-        <span class="topping">Тапиока</span>
-        <span class="topping">Джус-боллы</span>
-        <span class="topping">Сырная пенка</span>
-        <span class="topping">Кокосовое желе</span>
-      </div>
+    <!-- Контакты и график -->
+    <section id="contacts" class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-16 scroll-mt-16">
+        <div class="bg-white rounded-3xl p-6 sm:p-9 border border-cream-200 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7">
+                <span class="text-xs font-bold uppercase tracking-wider text-lavender-600">Связь</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-cocoa-900 mt-1 mb-5">График работы и контакты</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200">
+                        <div class="text-xs font-bold text-cocoa-600 uppercase mb-1">Часы работы</div>
+                        <div class="text-sm font-extrabold text-cocoa-900">Пн-Пт: 10:00 - 21:00</div>
+                        <div class="text-sm font-extrabold text-cocoa-900 mt-0.5">Сб-Вс: 11:00 - 22:00</div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200">
+                        <div class="text-xs font-bold text-cocoa-600 uppercase mb-1">WhatsApp</div>
+                        <div class="text-sm font-extrabold text-cocoa-900">+7 937 247 17 15</div>
+                        <button type="button" onclick="copyPhone('+79372471715')" class="mt-2 text-xs font-bold text-lavender-600 hover:text-lavender-700">
+                            Скопировать номер
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col gap-3">
+                <a href="https://wa.me/79372471715" target="_blank" rel="noopener noreferrer" class="w-full text-center py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition-colors">
+                    WhatsApp
+                </a>
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="https://t.me/bubblemoontea" target="_blank" rel="noopener noreferrer" class="text-center py-3 px-4 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm transition-colors">
+                        Telegram
+                    </a>
+                    <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="text-center py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors">
+                        VK
+                    </a>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="panel">
-      <h2>Связь</h2>
-      <p class="lead" style="margin-bottom: 14px;">Актуальное расписание и детали меню — в мессенджере и соцсетях.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://wa.me/79372471715" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn" href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a>
-        <a class="btn" href="https://vk.com/" target="_blank" rel="noopener noreferrer">VK</a>
-      </div>
-    </section>
-  </div>
+    <footer class="bg-cocoa-950 text-cream-200 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <span class="font-bold text-white">Bubble Moon Tea</span>
+            <span class="text-cream-300/80">Информационный каталог напитков</span>
+        </div>
+    </footer>
 
-  <script>
-    (function () {
-      var buttons = document.querySelectorAll(".filter-btn");
-      var cards = document.querySelectorAll(".card");
+    <script>
+        var CATEGORIES = [
+            { id: "all", label: "Все" },
+            { id: "milk", label: "Молочные" },
+            { id: "fruit", label: "Фруктовые" },
+            { id: "matcha", label: "Матча и авторские" }
+        ];
 
-      for (var i = 0; i < buttons.length; i++) {
-        buttons[i].addEventListener("click", function () {
-          var cat = this.getAttribute("data-cat");
+        var DRINKS = [
+            {
+                id: "taro-milk",
+                category: "milk",
+                name: "Таро Милк Ти",
+                desc: "Мягкий сливочный вкус таро с тапиокой и нежной пенкой.",
+                badge: "Хит",
+                mode: "Холодный / Горячий",
+                bg: "from-purple-50 to-cream-50",
+                straw: "#7C3AED",
+                topColor: "#F3E8FF",
+                midColor: "#C084FC",
+                botColor: "#6D28D9",
+                foam: true,
+                pearls: "tapioca",
+                fruit: "none"
+            },
+            {
+                id: "strawberry-matcha",
+                category: "matcha",
+                name: "Клубничная Матча",
+                desc: "Зеленый чай матча, молоко и ягодные акценты.",
+                badge: "Сезон",
+                mode: "Холодный",
+                bg: "from-emerald-50 to-rose-50",
+                straw: "#15803D",
+                topColor: "#4ADE80",
+                midColor: "#FFFDF9",
+                botColor: "#F43F5E",
+                foam: false,
+                pearls: "berry",
+                fruit: "berry"
+            },
+            {
+                id: "mango-jasmine",
+                category: "fruit",
+                name: "Манго Жасмин",
+                desc: "Ароматный чай с тропическим манго и сочными шариками.",
+                badge: "Свежий",
+                mode: "Холодный",
+                bg: "from-amber-50 to-orange-50",
+                straw: "#EA580C",
+                topColor: "#FEF08A",
+                midColor: "#FBBF24",
+                botColor: "#EA580C",
+                foam: false,
+                pearls: "mango",
+                fruit: "slice"
+            },
+            {
+                id: "brown-sugar",
+                category: "milk",
+                name: "Браун Шугар",
+                desc: "Молоко с карамельными разводами и теплой тапиокой.",
+                badge: "Классика",
+                mode: "Холодный / Горячий",
+                bg: "from-amber-50 to-cream-50",
+                straw: "#78350F",
+                topColor: "#FFFDF9",
+                midColor: "#F5D0A9",
+                botColor: "#92400E",
+                foam: true,
+                pearls: "tapioca",
+                fruit: "swirl"
+            },
+            {
+                id: "berry-cloud",
+                category: "matcha",
+                name: "Ягодное Облако",
+                desc: "Десертный микс лесных ягод и воздушного крема.",
+                badge: "Авторский",
+                mode: "Холодный",
+                bg: "from-indigo-50 to-purple-50",
+                straw: "#4338CA",
+                topColor: "#E0E7FF",
+                midColor: "#818CF8",
+                botColor: "#4F46E5",
+                foam: true,
+                pearls: "tapioca",
+                fruit: "berry"
+            },
+            {
+                id: "peach-oolong",
+                category: "fruit",
+                name: "Персиковый Улун",
+                desc: "Светлый улун с нотами персика и легким послевкусием.",
+                badge: "Легкий",
+                mode: "Холодный",
+                bg: "from-rose-50 to-amber-50",
+                straw: "#E11D48",
+                topColor: "#FFEDD5",
+                midColor: "#FDBA74",
+                botColor: "#FB7185",
+                foam: false,
+                pearls: "mango",
+                fruit: "slice"
+            }
+        ];
 
-          for (var j = 0; j < buttons.length; j++) {
-            buttons[j].classList.remove("active");
-          }
-          this.classList.add("active");
+        var TOPPINGS = [
+            { name: "Тапиока", desc: "Упругие темные шарики в сиропе.", note: "По меню точки", color: "#2B1E18" },
+            { name: "Джус-боллы", desc: "Шарики с фруктовым соком внутри.", note: "По меню точки", color: "#F43F5E" },
+            { name: "Сырная пенка", desc: "Воздушный сливочный слой сверху.", note: "По меню точки", color: "#F59E0B" },
+            { name: "Кокосовое желе", desc: "Нежные кубики с мягкой текстурой.", note: "По меню точки", color: "#8B5CF6" }
+        ];
 
-          for (var k = 0; k < cards.length; k++) {
-            var cardCat = cards[k].getAttribute("data-cat");
-            cards[k].classList.toggle("hidden", cat !== "all" && cardCat !== cat);
-          }
-        });
-      }
-    })();
-  </script>
+        var activeCategory = "all";
+        var searchQuery = "";
+        var toastTimer = null;
+
+        function buildCupSVG(drink, sizeClass) {
+            var uid = drink.id + "-" + Math.random().toString(36).slice(2, 6);
+            var pearlColor = drink.pearls === "berry" ? "#F43F5E" : (drink.pearls === "mango" ? "#F59E0B" : "#2B1E18");
+            var foamLayer = drink.foam
+                ? "<path d=\"M30 42H90V53C80 57 70 51 60 55C50 58 40 52 30 55Z\" fill=\"#FFFDF9\"/>"
+                : "";
+            var fruitLayer = "";
+            if (drink.fruit === "slice") {
+                fruitLayer = "<circle cx=\"74\" cy=\"68\" r=\"9\" fill=\"#FDE047\" fill-opacity=\"0.85\" stroke=\"#F59E0B\" stroke-width=\"1.4\"/>";
+            } else if (drink.fruit === "berry") {
+                fruitLayer = "<circle cx=\"48\" cy=\"74\" r=\"5\" fill=\"#E11D48\" fill-opacity=\"0.8\"/><circle cx=\"72\" cy=\"79\" r=\"4.5\" fill=\"#E11D48\" fill-opacity=\"0.8\"/>";
+            } else if (drink.fruit === "swirl") {
+                fruitLayer = "<path d=\"M33 64C48 72 64 56 87 68V79C65 69 49 85 33 76Z\" fill=\"#78350F\" fill-opacity=\"0.42\"/>";
+            }
+
+            return (
+                "<svg class=\"" + sizeClass + "\" viewBox=\"0 0 120 136\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">" +
+                    "<defs>" +
+                        "<linearGradient id=\"liq-" + uid + "\" x1=\"60\" y1=\"42\" x2=\"60\" y2=\"122\" gradientUnits=\"userSpaceOnUse\">" +
+                            "<stop offset=\"0%\" stop-color=\"" + drink.topColor + "\"/>" +
+                            "<stop offset=\"55%\" stop-color=\"" + drink.midColor + "\"/>" +
+                            "<stop offset=\"100%\" stop-color=\"" + drink.botColor + "\"/>" +
+                        "</linearGradient>" +
+                        "<clipPath id=\"clip-" + uid + "\">" +
+                            "<path d=\"M33 42H87L80 114C79.5 118.5 75.7 122 71.2 122H48.8C44.3 122 40.5 118.5 40 114L33 42Z\"/>" +
+                        "</clipPath>" +
+                    "</defs>" +
+                    "<ellipse cx=\"60\" cy=\"126\" rx=\"25\" ry=\"4\" fill=\"#2B1E18\" fill-opacity=\"0.14\"/>" +
+                    "<g transform=\"rotate(12 68 30)\">" +
+                        "<rect x=\"63\" y=\"6\" width=\"10\" height=\"98\" rx=\"2.5\" fill=\"" + drink.straw + "\"/>" +
+                        "<rect x=\"65\" y=\"8\" width=\"2\" height=\"90\" rx=\"1\" fill=\"#FFFFFF\" fill-opacity=\"0.45\"/>" +
+                    "</g>" +
+                    "<path d=\"M31 41C31 27 43.5 19 60 19C76.5 19 89 27 89 41H31Z\" fill=\"#FFFFFF\" fill-opacity=\"0.72\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/>" +
+                    "<g clip-path=\"url(#clip-" + uid + ")\">" +
+                        "<rect x=\"31\" y=\"41\" width=\"58\" height=\"83\" fill=\"url(#liq-" + uid + ")\"/>" +
+                        fruitLayer +
+                        "<rect x=\"41\" y=\"59\" width=\"13\" height=\"13\" rx=\"3\" transform=\"rotate(-12 41 59)\" fill=\"#FFFFFF\" fill-opacity=\"0.45\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>" +
+                        "<rect x=\"63\" y=\"62\" width=\"12\" height=\"12\" rx=\"3\" transform=\"rotate(15 63 62)\" fill=\"#FFFFFF\" fill-opacity=\"0.4\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>" +
+                        foamLayer +
+                        "<circle cx=\"45\" cy=\"115\" r=\"4.6\" fill=\"" + pearlColor + "\"/>" +
+                        "<circle cx=\"55\" cy=\"117\" r=\"4.8\" fill=\"" + pearlColor + "\"/>" +
+                        "<circle cx=\"65\" cy=\"116.5\" r=\"4.7\" fill=\"" + pearlColor + "\"/>" +
+                        "<circle cx=\"74\" cy=\"115\" r=\"4.4\" fill=\"" + pearlColor + "\"/>" +
+                    "</g>" +
+                    "<path d=\"M33 42H87L80 114C79.5 118.5 75.7 122 71.2 122H48.8C44.3 122 40.5 118.5 40 114L33 42Z\" stroke=\"#2B1E18\" stroke-opacity=\"0.22\" stroke-width=\"1.5\"/>" +
+                "</svg>"
+            );
+        }
+
+        function showToast(text) {
+            var toast = document.getElementById("toast");
+            var msg = document.getElementById("toast-message");
+            msg.textContent = text;
+            toast.classList.remove("translate-y-24", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toast.classList.remove("translate-y-0", "opacity-100");
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 2200);
+        }
+
+        function copyPhone(phone) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(phone).then(function () {
+                    showToast("Номер скопирован");
+                }).catch(function () {
+                    showToast(phone);
+                });
+            } else {
+                showToast(phone);
+            }
+        }
+
+        function renderTabs() {
+            var container = document.getElementById("category-tabs");
+            container.innerHTML = CATEGORIES.map(function (cat) {
+                var isActive = cat.id === activeCategory;
+                var cls = isActive
+                    ? "bg-cocoa-900 text-cream-50 border-cocoa-900"
+                    : "bg-white text-cocoa-700 border-cream-200 hover:border-lavender-500";
+                return (
+                    "<button type=\"button\" onclick=\"setCategory('" + cat.id + "')\" " +
+                    "class=\"shrink-0 px-4 py-2 rounded-2xl border text-xs sm:text-sm font-bold transition-colors " + cls + "\">" +
+                        cat.label +
+                    "</button>"
+                );
+            }).join("");
+        }
+
+        function setCategory(catId) {
+            activeCategory = catId;
+            renderTabs();
+            renderDrinks();
+        }
+
+        function handleSearch(val) {
+            searchQuery = (val || "").trim().toLowerCase();
+            renderDrinks();
+        }
+
+        function resetFilters() {
+            activeCategory = "all";
+            searchQuery = "";
+            document.getElementById("search-input").value = "";
+            renderTabs();
+            renderDrinks();
+        }
+
+        function renderDrinks() {
+            var grid = document.getElementById("drinks-grid");
+            var empty = document.getElementById("empty-state");
+            var filtered = DRINKS.filter(function (d) {
+                var matchCat = activeCategory === "all" || d.category === activeCategory;
+                var matchText = !searchQuery ||
+                    d.name.toLowerCase().indexOf(searchQuery) !== -1 ||
+                    d.desc.toLowerCase().indexOf(searchQuery) !== -1;
+                return matchCat && matchText;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = "";
+                empty.classList.remove("hidden");
+                return;
+            }
+            empty.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(function (d) {
+                return (
+                    "<article class=\"bg-white rounded-3xl border border-cream-200 overflow-hidden shadow-sm hover:-translate-y-1 transition-transform duration-200 flex flex-col\">" +
+                        "<div class=\"bg-gradient-to-b " + d.bg + " p-5 flex items-center justify-center relative\">" +
+                            "<span class=\"absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-white/90 text-cocoa-900 text-[11px] font-bold border border-cream-200\">" + d.badge + "</span>" +
+                            buildCupSVG(d, "w-28 h-32") +
+                        "</div>" +
+                        "<div class=\"p-5 flex-1 flex flex-col justify-between\">" +
+                            "<div>" +
+                                "<h3 class=\"text-lg font-extrabold text-cocoa-900\">" + d.name + "</h3>" +
+                                "<p class=\"text-sm text-cocoa-700 mt-1.5 leading-relaxed\">" + d.desc + "</p>" +
+                            "</div>" +
+                            "<div class=\"mt-4 pt-3 border-t border-cream-100 flex items-center justify-between text-xs font-semibold text-cocoa-600\">" +
+                                "<span>" + d.mode + "</span>" +
+                                "<a href=\"https://wa.me/79372471715\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-lavender-600 hover:text-lavender-700 font-bold\">Уточнить</a>" +
+                            "</div>" +
+                        "</div>" +
+                    "</article>"
+                );
+            }).join("");
+        }
+
+        function renderToppings() {
+            var grid = document.getElementById("toppings-grid");
+            grid.innerHTML = TOPPINGS.map(function (t) {
+                return (
+                    "<div class=\"p-4 rounded-2xl bg-cream-50 border border-cream-200 flex flex-col justify-between\">" +
+                        "<div>" +
+                            "<div class=\"flex items-center gap-2.5 mb-2\">" +
+                                "<span class=\"w-3.5 h-3.5 rounded-full shrink-0\" style=\"background:" + t.color + "\"></span>" +
+                                "<span class=\"font-extrabold text-sm text-cocoa-900\">" + t.name + "</span>" +
+                            "</div>" +
+                            "<p class=\"text-xs text-cocoa-700 leading-relaxed\">" + t.desc + "</p>" +
+                        "</div>" +
+                        "<span class=\"text-[11px] font-semibold text-cocoa-600 mt-3\">" + t.note + "</span>" +
+                    "</div>"
+                );
+            }).join("");
+        }
+
+        function updateStatus() {
+            var now = new Date();
+            var day = now.getDay();
+            var minutes = now.getHours() * 60 + now.getMinutes();
+            var isWeekend = (day === 0 || day === 6);
+            var openMin = isWeekend ? 11 * 60 : 10 * 60;
+            var closeMin = isWeekend ? 22 * 60 : 21 * 60;
+            var isOpen = minutes >= openMin && minutes < closeMin;
+
+            var dot = document.getElementById("status-dot");
+            var text = document.getElementById("status-text");
+            if (isOpen) {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+                text.textContent = "Открыто по графику";
+            } else {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
+                text.textContent = "Сейчас закрыто";
+            }
+        }
+
+        document.getElementById("hero-cup").innerHTML = buildCupSVG(DRINKS[0], "w-36 h-40");
+        renderTabs();
+        renderDrinks();
+        renderToppings();
+        updateStatus();
+    </script>
 </body>
 </html>
