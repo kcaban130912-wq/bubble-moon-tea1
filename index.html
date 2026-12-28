@@ -5,197 +5,508 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bubble Moon Tea - Каталог</title>
   <style>
+    :root {
+      --bg-1: #130f24;
+      --bg-2: #241942;
+      --surface: rgba(255, 255, 255, 0.08);
+      --surface-hover: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #f7f4ff;
+      --muted: #c6bddb;
+      --accent: #a78bfa;
+      --accent-2: #ff7eb6;
+    }
+
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f6f3fb;
-      color: #1c1826;
-      line-height: 1.5;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(167, 139, 250, 0.28), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(255, 126, 182, 0.22), transparent 40%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      overflow-x: hidden;
     }
+
+    .orb {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      top: 10%;
+      left: -60px;
+      background: rgba(124, 92, 255, 0.25);
+    }
+
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      bottom: 8%;
+      right: -80px;
+      background: rgba(255, 126, 182, 0.2);
+      animation-delay: -4s;
+    }
+
+    @keyframes floatOrb {
+      from { transform: translateY(0px) scale(1); }
+      to { transform: translateY(-24px) scale(1.08); }
+    }
+
     .wrap {
-      max-width: 960px;
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 24px 16px 56px;
+      padding: 28px 18px 64px;
     }
-    .hero, .section, .card {
-      background: #ffffff;
-      border: 1px solid #e5dff2;
-      border-radius: 18px;
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 32px 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+      animation: riseIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .hero { padding: 24px; margin-bottom: 18px; }
-    .tag {
-      display: inline-block;
-      background: #ece6ff;
-      color: #5b37f0;
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      background: rgba(167, 139, 250, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.38);
+      color: #ede7ff;
+      margin-bottom: 14px;
     }
-    h1 { margin: 0 0 8px; font-size: 30px; }
-    p { margin: 0; color: #5e586e; }
-    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6ee7b7;
+      box-shadow: 0 0 12px #6ee7b7;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 58ch;
+      font-size: 16px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
-      font-size: 14px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 14px;
       font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1px solid #dcd4ee;
-      color: #1c1826;
-      background: #ffffff;
-    }
-    .btn-main {
-      background: #5b37f0;
-      border-color: #5b37f0;
-      color: #ffffff;
-    }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .filter {
-      border: 1px solid #dcd4ee;
-      background: #ffffff;
-      color: #1c1826;
-      padding: 8px 14px;
-      border-radius: 999px;
       font-size: 14px;
-      cursor: pointer;
+      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
     }
-    .filter.active {
-      background: #5b37f0;
-      border-color: #5b37f0;
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+      border-color: transparent;
       color: #ffffff;
+      box-shadow: 0 10px 28px rgba(139, 92, 246, 0.4);
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 14px;
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 34px rgba(236, 72, 153, 0.45);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 22px;
     }
-    .card { overflow: hidden; }
-    .card.hidden { display: none; }
-    .art {
-      height: 160px;
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.34);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+      animation: riseIn 0.55s ease both;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .visual {
+      height: 196px;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f1ecf9;
-    }
-    .cup {
-      width: 84px;
-      height: 112px;
-      border-radius: 10px 10px 22px 22px;
-      position: relative;
-      border: 3px solid rgba(28, 24, 38, 0.14);
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.14), rgba(15, 11, 29, 0.55));
       overflow: hidden;
     }
-    .cup::before {
+
+    .cup-wrap {
+      position: relative;
+      width: 96px;
+      height: 136px;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .cup-wrap {
+      transform: translateY(-5px) rotate(-1.5deg);
+    }
+
+    .straw {
+      position: absolute;
+      width: 12px;
+      height: 146px;
+      top: -26px;
+      right: 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff 0%, #e2d9f3 100%);
+      transform: rotate(10deg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .lid {
+      position: absolute;
+      top: 6px;
+      left: -6px;
+      right: -6px;
+      height: 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      z-index: 3;
+    }
+
+    .cup {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 12px 12px 28px 28px;
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      overflow: hidden;
+      box-shadow: inset 10px 0 18px rgba(255, 255, 255, 0.22), inset -12px 0 22px rgba(0, 0, 0, 0.28);
+    }
+
+    .cup::after {
       content: "";
+      position: absolute;
+      top: 12px;
+      left: 10px;
+      width: 14px;
+      height: 82px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.04));
+      pointer-events: none;
+    }
+
+    .cup-taro { background: linear-gradient(180deg, #efe8ff 0%, #b794f4 36%, #6b46c1 100%); }
+    .cup-mango { background: linear-gradient(180deg, #fff3c4 0%, #ffbe0b 38%, #fb5607 100%); }
+    .cup-matcha { background: linear-gradient(180deg, #e9fff2 0%, #6ee7b7 38%, #059669 100%); }
+    .cup-berry { background: linear-gradient(180deg, #ffe4ec 0%, #fb7185 38%, #be123c 100%); }
+
+    .foam {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 14px;
+      height: 28px;
       background: rgba(255, 255, 255, 0.72);
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 14px;
     }
-    .cup-taro { background: linear-gradient(180deg, #cbb8f5 0%, #8768d8 100%); }
-    .cup-mango { background: linear-gradient(180deg, #ffd46b 0%, #f57c00 100%); }
-    .cup-matcha { background: linear-gradient(180deg, #b8e6c8 0%, #48a878 100%); }
-    .cup-berry { background: linear-gradient(180deg, #ffc2d4 0%, #d94b7a 100%); }
+
     .pearls {
       position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 10px;
-      height: 16px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 25% 35%, #555 0 4px, #1c1826 5px);
-      background-size: 16px 16px;
+      left: 10px;
+      right: 10px;
+      bottom: 8px;
+      height: 28px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
     }
-    .body { padding: 16px; }
-    .body h3 { margin: 0 0 6px; font-size: 18px; }
-    .section { padding: 20px; margin-bottom: 14px; }
-    .section h2 { margin: 0 0 10px; font-size: 19px; }
-    .list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .pill {
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: #f6f3fb;
-      border: 1px solid #e5dff2;
+
+    .pearl {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #6e6a7a 0%, #161320 68%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      animation: bob 2.8s ease-in-out infinite;
+    }
+
+    .pearl.pop {
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #ff9ebb 65%, #e11d48 100%);
+    }
+
+    .pearl:nth-child(2) { animation-delay: -0.6s; }
+    .pearl:nth-child(3) { animation-delay: -1.2s; }
+    .pearl:nth-child(4) { animation-delay: -1.8s; }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .card-body {
+      padding: 18px 20px 22px;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 19px;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--muted);
       font-size: 14px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .toppings {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topping {
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 14px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .topping:hover {
+      transform: translateY(-2px);
+      background: rgba(167, 139, 250, 0.2);
     }
   </style>
 </head>
 <body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
   <div class="wrap">
     <header class="hero">
-      <div class="tag">Каталог</div>
-      <h1>Bubble Moon Tea</h1>
-      <p>Витрина напитков с тапиокой и добавками. Актуальное наличие и размеры уточняйте у команды.</p>
-      <div class="btns">
-        <a class="btn btn-main" href="#menu">Смотреть меню</a>
-20:52
-
-
-<a class="btn" href="https://wa.me/79372471715" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+      <div class="pill-badge"><span class="dot"></span>Bubble Moon Tea</div>
+      <h1>Каталог напитков</h1>
+      <p class="lead">Витрина чайных основ, фруктовых миксов и добавок с тапиокой. Наличие и размеры уточняйте у команды.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#menu">Открыть витрину</a>
+        <a class="btn" href="https://wa.me/79372471715" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
     </header>
 
     <div class="filters" id="filters">
-      <button class="filter active" type="button" data-cat="all">Все</button>
-      <button class="filter" type="button" data-cat="milk">Молочные</button>
-      <button class="filter" type="button" data-cat="fruit">Фруктовые</button>
-      <button class="filter" type="button" data-cat="matcha">Матча</button>
+      <button class="filter-btn active" type="button" data-cat="all">Все</button>
+      <button class="filter-btn" type="button" data-cat="milk">Молочные</button>
+      <button class="filter-btn" type="button" data-cat="fruit">Фруктовые</button>
+      <button class="filter-btn" type="button" data-cat="matcha">Матча</button>
     </div>
 
     <main class="grid" id="menu">
       <article class="card" data-cat="milk">
-        <div class="art"><div class="cup cup-taro"><div class="pearls"></div></div></div>
-        <div class="body">
-          <h3>Таро Милк Ти</h3>
-          <p>Сливочный чай с мягким вкусом таро и жемчужинами.</p>
+        <div class="visual">
+          <div class="cup-wrap">
+            <div class="straw"></div>
+            <div class="lid"></div>
+            <div class="cup cup-taro">
+              <div class="foam"></div>
+              <div class="pearls">
+                <span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Таро Милк Ти</h3>
+          <p class="card-desc">Нежный сливочный чай с оттенком таро и мягкими жемчужинами.</p>
         </div>
       </article>
+
       <article class="card" data-cat="fruit">
-        <div class="art"><div class="cup cup-mango"><div class="pearls"></div></div></div>
-        <div class="body">
-          <h3>Манго - Маракуйя</h3>
-          <p>Яркий фруктовый микс с освежающей кислинкой.</p>
+        <div class="visual">
+          <div class="cup-wrap">
+            <div class="straw"></div>
+            <div class="lid"></div>
+            <div class="cup cup-mango">
+              <div class="pearls">
+                <span class="pearl pop"></span><span class="pearl pop"></span><span class="pearl pop"></span><span class="pearl pop"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Манго - Маракуйя</h3>
+          <p class="card-desc">Сочный тропический микс с кислинкой и лопающимися шариками.</p>
         </div>
       </article>
+
       <article class="card" data-cat="matcha">
-        <div class="art"><div class="cup cup-matcha"><div class="pearls"></div></div></div>
-        <div class="body">
-          <h3>Матча Латте</h3>
-          <p>Зеленый чай матча с молочной основой.</p>
+        <div class="visual">
+          <div class="cup-wrap">
+            <div class="straw"></div>
+            <div class="lid"></div>
+            <div class="cup cup-matcha">
+              <div class="foam"></div>
+              <div class="pearls">
+                <span class="pearl"></span><span class="pearl"></span><span class="pearl"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Матча Латте</h3>
+          <p class="card-desc">Японский зеленый чай матча с плотной молочной текстурой.</p>
         </div>
       </article>
+
       <article class="card" data-cat="fruit">
-        <div class="art"><div class="cup cup-berry"><div class="pearls"></div></div></div>
-        <div class="body">
-          <h3>Ягодный микс</h3>
-          <p>Насыщенный ягодный вкус с легкой прохладой.</p>
+        <div class="visual">
+          <div class="cup-wrap">
+            <div class="straw"></div>
+            <div class="lid"></div>
+            <div class="cup cup-berry">
+              <div class="pearls">
+                <span class="pearl pop"></span><span class="pearl pop"></span><span class="pearl pop"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Ягодный микс</h3>
+          <p class="card-desc">Яркий ягодный вкус с легким освежающим финишем.</p>
         </div>
       </article>
     </main>
 
-    <section class="section">
-      <h2>Топпинги</h2>
-      <div class="list">
-        <span class="pill">Тапиока</span>
-        <span class="pill">Джус-боллы</span>
-        <span class="pill">Сырная пенка</span>
-        <span class="pill">Кокосовое желе</span>
+    <section class="panel">
+      <h2>Добавки и топпинги</h2>
+      <div class="toppings">
+        <span class="topping">Тапиока</span>
+        <span class="topping">Джус-боллы</span>
+        <span class="topping">Сырная пенка</span>
+        <span class="topping">Кокосовое желе</span>
       </div>
     </section>
 
-    <section class="section">
-      <h2>График и связь</h2>
-      <p>Часы работы уточняйте в соцсетях или в переписке.</p>
-      <div class="btns">
-        <a class="btn" href="https://wa.me/79372471715" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <section class="panel">
+      <h2>Связь</h2>
+      <p class="lead" style="margin-bottom: 14px;">Актуальное расписание и детали меню — в мессенджере и соцсетях.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://wa.me/79372471715" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a class="btn" href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a>
         <a class="btn" href="https://vk.com/" target="_blank" rel="noopener noreferrer">VK</a>
       </div>
@@ -204,13 +515,18 @@
 
   <script>
     (function () {
-      var buttons = document.querySelectorAll(".filter");
+      var buttons = document.querySelectorAll(".filter-btn");
       var cards = document.querySelectorAll(".card");
+
       for (var i = 0; i < buttons.length; i++) {
         buttons[i].addEventListener("click", function () {
           var cat = this.getAttribute("data-cat");
-          for (var j = 0; j < buttons.length; j++) buttons[j].classList.remove("active");
+
+          for (var j = 0; j < buttons.length; j++) {
+            buttons[j].classList.remove("active");
+          }
           this.classList.add("active");
+
           for (var k = 0; k < cards.length; k++) {
             var cardCat = cards[k].getAttribute("data-cat");
             cards[k].classList.toggle("hidden", cat !== "all" && cardCat !== cat);
