@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bubble Moon Tea - Каталог</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f6f3fb;
+      color: #1c1826;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+    .hero, .section, .card {
+      background: #ffffff;
+      border: 1px solid #e5dff2;
+      border-radius: 18px;
+    }
+    .hero { padding: 24px; margin-bottom: 18px; }
+    .tag {
+      display: inline-block;
+      background: #ece6ff;
+      color: #5b37f0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    p { margin: 0; color: #5e586e; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid #dcd4ee;
+      color: #1c1826;
+      background: #ffffff;
+    }
+    .btn-main {
+      background: #5b37f0;
+      border-color: #5b37f0;
+      color: #ffffff;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter {
+      border: 1px solid #dcd4ee;
+      background: #ffffff;
+      color: #1c1826;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .filter.active {
+      background: #5b37f0;
+      border-color: #5b37f0;
+      color: #ffffff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .card { overflow: hidden; }
+    .card.hidden { display: none; }
+    .art {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1ecf9;
+    }
+    .cup {
+      width: 84px;
+      height: 112px;
+      border-radius: 10px 10px 22px 22px;
+      position: relative;
+      border: 3px solid rgba(28, 24, 38, 0.14);
+      overflow: hidden;
+    }
+    .cup::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .cup-taro { background: linear-gradient(180deg, #cbb8f5 0%, #8768d8 100%); }
+    .cup-mango { background: linear-gradient(180deg, #ffd46b 0%, #f57c00 100%); }
+    .cup-matcha { background: linear-gradient(180deg, #b8e6c8 0%, #48a878 100%); }
+    .cup-berry { background: linear-gradient(180deg, #ffc2d4 0%, #d94b7a 100%); }
+    .pearls {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      height: 16px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 25% 35%, #555 0 4px, #1c1826 5px);
+      background-size: 16px 16px;
+    }
+    .body { padding: 16px; }
+    .body h3 { margin: 0 0 6px; font-size: 18px; }
+    .section { padding: 20px; margin-bottom: 14px; }
+    .section h2 { margin: 0 0 10px; font-size: 19px; }
+    .list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pill {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: #f6f3fb;
+      border: 1px solid #e5dff2;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="tag">Каталог</div>
+      <h1>Bubble Moon Tea</h1>
+      <p>Витрина напитков с тапиокой и добавками. Актуальное наличие и размеры уточняйте у команды.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="#menu">Смотреть меню</a>
+20:52
+
+
+<a class="btn" href="https://wa.me/79372471715" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+      </div>
+    </header>
+
+    <div class="filters" id="filters">
+      <button class="filter active" type="button" data-cat="all">Все</button>
+      <button class="filter" type="button" data-cat="milk">Молочные</button>
+      <button class="filter" type="button" data-cat="fruit">Фруктовые</button>
+      <button class="filter" type="button" data-cat="matcha">Матча</button>
+    </div>
+
+    <main class="grid" id="menu">
+      <article class="card" data-cat="milk">
+        <div class="art"><div class="cup cup-taro"><div class="pearls"></div></div></div>
+        <div class="body">
+          <h3>Таро Милк Ти</h3>
+          <p>Сливочный чай с мягким вкусом таро и жемчужинами.</p>
+        </div>
+      </article>
+      <article class="card" data-cat="fruit">
+        <div class="art"><div class="cup cup-mango"><div class="pearls"></div></div></div>
+        <div class="body">
+          <h3>Манго - Маракуйя</h3>
+          <p>Яркий фруктовый микс с освежающей кислинкой.</p>
+        </div>
+      </article>
+      <article class="card" data-cat="matcha">
+        <div class="art"><div class="cup cup-matcha"><div class="pearls"></div></div></div>
+        <div class="body">
+          <h3>Матча Латте</h3>
+          <p>Зеленый чай матча с молочной основой.</p>
+        </div>
+      </article>
+      <article class="card" data-cat="fruit">
+        <div class="art"><div class="cup cup-berry"><div class="pearls"></div></div></div>
+        <div class="body">
+          <h3>Ягодный микс</h3>
+          <p>Насыщенный ягодный вкус с легкой прохладой.</p>
+        </div>
+      </article>
+    </main>
+
+    <section class="section">
+      <h2>Топпинги</h2>
+      <div class="list">
+        <span class="pill">Тапиока</span>
+        <span class="pill">Джус-боллы</span>
+        <span class="pill">Сырная пенка</span>
+        <span class="pill">Кокосовое желе</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>График и связь</h2>
+      <p>Часы работы уточняйте в соцсетях или в переписке.</p>
+      <div class="btns">
+        <a class="btn" href="https://wa.me/79372471715" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn" href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="btn" href="https://vk.com/" target="_blank" rel="noopener noreferrer">VK</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll(".filter");
+      var cards = document.querySelectorAll(".card");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener("click", function () {
+          var cat = this.getAttribute("data-cat");
+          for (var j = 0; j < buttons.length; j++) buttons[j].classList.remove("active");
+          this.classList.add("active");
+          for (var k = 0; k < cards.length; k++) {
+            var cardCat = cards[k].getAttribute("data-cat");
+            cards[k].classList.toggle("hidden", cat !== "all" && cardCat !== cat);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
